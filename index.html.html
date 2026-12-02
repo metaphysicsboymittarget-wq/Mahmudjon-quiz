@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahmudjonni qanchalik yaxshi bilasiz?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@500;600&display=swap">
+<style>
+:root{--paper:#f4e4a1;--paper2:#ecd584;--ink:#16130d;--soft:#4a4126;--ok:#2f6b2f;--bad:#9b2222;--card:rgba(255,250,225,.55);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2a2416;--paper2:#201b10;--ink:#f3e6b8;--soft:#c9b985;--ok:#8fd08f;--bad:#f09090;--card:rgba(255,240,190,.07)}}
+:root[data-theme="dark"]{--paper:#2a2416;--paper2:#201b10;--ink:#f3e6b8;--soft:#c9b985;--ok:#8fd08f;--bad:#f09090;--card:rgba(255,240,190,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,rgba(80,60,20,.13) 31px 32px),radial-gradient(ellipse at 50% 0,rgba(255,255,255,.25),transparent 60%),radial-gradient(ellipse at 50% 120%,var(--paper2),transparent 70%);color:var(--ink);font-family:'Lora',Georgia,serif;overflow-x:hidden}
+#app{min-height:100%;max-width:560px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;animation:in .45s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-family:'Caveat','Segoe Print',cursive;font-weight:700;font-size:clamp(40px,12vw,60px);line-height:1;text-align:center;margin:18px 0 10px}
+.sub{text-align:center;color:var(--soft);font-size:16px;margin:0 auto;max-width:34ch}
+.glasses{display:block;width:min(260px,70vw);margin:34px auto 0}
+.glasses *{stroke:var(--ink)}
+.name{margin:22px auto 0;width:100%;max-width:300px;text-align:center;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px;font:600 17px 'Lora',serif;color:var(--ink);outline:none}
+.name::placeholder{color:var(--soft);opacity:.8}
+.spacer{flex:1;min-height:30px}
+.btn{font-family:'Caveat','Segoe Print',cursive;font-weight:700;font-size:30px;color:var(--paper);background:var(--ink);border:0;border-radius:16px;padding:14px 22px;width:100%;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.25);transition:transform .12s}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.link{background:none;border:0;color:var(--soft);font:600 15px 'Lora',serif;text-decoration:underline;margin:14px auto 0;cursor:pointer;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Caveat',cursive;font-size:24px;font-weight:700}
+.bar{height:8px;border:2px solid var(--ink);border-radius:8px;margin:8px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.q{font-family:'Caveat','Segoe Print',cursive;font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.1;margin:0 0 20px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{position:relative;text-align:left;font:600 17px 'Lora',serif;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;transition:transform .12s,background .2s}
+.opt:active{transform:scale(.98)}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad);animation:shake .4s}
+.opt.dim{opacity:.55}
+.opts.done .opt{cursor:default}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{min-height:30px;margin:16px 0 4px;font-family:'Caveat',cursive;font-size:26px;font-weight:700;text-align:center}
+.pop{position:fixed;z-index:50;pointer-events:none;font-family:'Caveat',cursive;font-weight:700;white-space:nowrap;color:var(--ink);text-shadow:0 0 6px var(--paper),0 0 2px var(--paper);animation:fly 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--r))}}
+.score{font-family:'Caveat',cursive;font-weight:700;font-size:96px;text-align:center;margin:30px 0 0;line-height:1}
+.msg{text-align:center;font-size:18px;margin:10px auto 0;max-width:30ch}
+.res{margin:6px 0;padding:12px 14px;background:var(--card);border:2px solid var(--ink);border-radius:12px;font-size:15px}
+.res b{font-family:'Caveat',cursive;font-size:22px}
+.res small{display:block;color:var(--soft);margin-top:2px}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.pop{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="screen on" id="s-start">
+  <svg class="glasses" viewBox="0 0 260 90" fill="none" aria-hidden="true">
+    <rect x="12" y="14" width="98" height="62" rx="26" stroke-width="5"/>
+    <rect x="150" y="14" width="98" height="62" rx="26" stroke-width="5"/>
+    <path d="M110 40q20-12 40 0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M12 36L2 28M248 36l10-8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M30 34q8-8 20-8" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <path d="M168 34q8-8 20-8" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  </svg>
+  <h1>Mahmudjonni qanchalik yaxshi bilasiz?</h1>
+  <p class="sub">15 ta savol. Do’stligingiz qanchalik chinakam ekanini tekshirib ko’ramiz.</p>
+  <input class="name" id="nm" maxlength="30" placeholder="Ismingizni yozing" autocomplete="off">
+  <div class="spacer"></div>
+  <button class="btn" id="go">Savollarni boshlash</button>
+</section>
+
+<section class="screen" id="s-quiz">
+  <div class="top"><span id="cnt"></span><span id="pts"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <h2 class="q" id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <div class="spacer"></div>
+  <button class="btn" id="next" style="visibility:hidden">Keyingisi</button>
+</section>
+
+<section class="screen" id="s-end">
+  <h1>Natija</h1>
+  <div class="score" id="sc"></div>
+  <p class="msg" id="em"></p>
+  <div class="spacer"></div>
+  <button class="btn" id="send" style="margin-bottom:12px">Natijani Mahmudga yuborish</button>
+  <button class="btn" id="again">Qaytadan o’ynash</button>
+</section>
+
+
+</div>
+<script>
+const Q=[
+["Yoqtirgan ranggi?",["Och ko’k","To’q qizil","To’q binafsha","Och yashil"],2],
+["Yoqtirgan taomi?",["Pizza, Peperoni","Sho’rva, kalla va tuyoq","Burger, mol go’shtli va pishloqli","Lavash, tovuq go’shtli"],3],
+["Yoqtirgan bayrami?",["Yangi yil","Navro’z","Vatan himoyachilar kuni","Xotira va qadrlash kuni"],0],
+["Yoqtirgan fani?",["Ingliz tili va Rus tili","Matematika va Fizika","Ona tili-adabiyot","Tarix va Huquq"],1],
+["Yoqtirgan davlati?",["Yaponiya","Koreya","Britaniya","AQSH"],2],
+["Maktabda och qolsa asosan nima yeydi?",["Xotdog","Pizza","Hech narsa","Ko’ziga ko’ringan hamma narsa"],2],
+["Tug’ilgan kuni qaysi faslda?",["Qish","Bahor","Yoz","Kuz"],1],
+["Yoqtirgan ob-havosi?",["Yomg’ir va qor","Issiq va quyosh","Bulut va momaqaldiroq","Quyosh va yomg’ir"],0],
+["O’ylagan ishi rejadagidek bo’lmasa, u nima qiladi?",["E’tibor bermaydi, ignor qiladi","O’tirib xafa bo’ladi va arazlaydi","Yig’laydi va depressiya bo’ladi","Kattalarga aytib hal qiladi"],1],
+["Do’stlari bilan asosan ko’chada nima yeydi?",["Lavash","Pizza","Tort","Muzqaymoq"],3],
+["Bo’sh bo’lsa asosan nima qiladi?",["O’tirib kitob o’qiydi va uzlat qiladi","Telefon o’ynaydi va yutadi","Hayol suradi va maqsadlarini yozadi","Ko’chada aylanib yuradi"],2],
+["Ko’zoynagi shakli qanday?",["Dum-dumaloq","To’rtburchaksimon ellips","Politseyskiy shakl","Ko’pburchakli ellips"],1],
+["Maktabda yo’qolib qolsa, uni qayerdan topsa bo’ladi?",["Matematika xonasida","Kutubxonada","O’qituvchilar xonasida","Oshxonada"],0],
+["Sevgan qizining ismi?",["Sevara","Maftuna","Hech kim","Munisa"],2],
+["Do’stlari oldida u…",["Yuvosh va sodda","Hazilkash, pishiq va aqlli","Mahmadona, sergap va sabrsiz","Olifta, o’ziga qaraydigan"],1]
+];
+const WORDS=["zo’r","molodes","bilarkansiz-a?!"];
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let order,i,score,picks,locked;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+
+function start(){order=Q.map((_,k)=>k);i=0;score=0;picks=[];show('s-quiz');render()}
+
+function render(){
+  const [q,opts,c]=Q[order[i]];
+  $('cnt').textContent=(i+1)+' / '+Q.length;
+  $('pts').textContent='Ball: '+score;
+  $('pb').style.width=(i/Q.length*100)+'%';
+  $('q').textContent=q;
+  $('fb').textContent='';
+  $('next').style.visibility='hidden';
+  $('next').textContent=i===Q.length-1?'Natijani ko’rish':'Keyingisi';
+  const box=$('opts');box.className='opts';box.innerHTML='';
+  locked=false;
+  shuffle(opts.map((t,k)=>({t,k}))).forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o.t;b.dataset.k=o.k;
+    b.onclick=()=>answer(b,o.k,c);
+    box.appendChild(b);
+  });
+}
+
+function answer(btn,k,c){
+  if(locked)return;locked=true;
+  picks.push(k);
+  $('opts').classList.add('done');
+  [...$('opts').children].forEach(b=>{
+    const bk=+b.dataset.k;
+    if(bk===c)b.classList.add('right');
+    else if(b===btn)b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  if(k===c){score++;$('pts').textContent='Ball: '+score;$('fb').textContent='To’g’ri!';burst(btn)}
+  else $('fb').textContent='Afsus, to’g’risi yashil rangda.';
+  $('next').style.visibility='visible';
+}
+
+function burst(el){
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  for(let n=0;n<16;n++){
+    const s=document.createElement('span');s.className='pop';
+    s.textContent=WORDS[Math.floor(Math.random()*WORDS.length)];
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*(Math.min(innerWidth,500)/2);
+    s.style.left=(x+(Math.random()-.5)*r.width*.6)+'px';s.style.top=y+'px';
+    s.style.fontSize=(20+Math.random()*20)+'px';
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');
+    s.style.setProperty('--dy',(Math.sin(a)*d-40)+'px');
+    s.style.setProperty('--r',(Math.random()*50-25)+'deg');
+    s.style.animationDelay=(Math.random()*.2)+'s';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1900);
+  }
+}
+
+$('next').onclick=()=>{
+  if(i<Q.length-1){i++;render()}else finish();
+};
+
+function finish(){
+  $('pb').style.width='100%';
+  $('sc').textContent=score+' / '+Q.length;
+  $('em').textContent=score>=13?'Siz haqiqiy yaqin do’stsiz! Mahmudni juda yaxshi bilarkansiz.':score>=8?'Yomon emas! Mahmudni anchagina taniysiz.':'Hali tanishishga ko’p narsa bor. Qaytadan urinib ko’ring!';
+  show('s-end');
+}
+
+$('go').onclick=start;
+$('send').onclick=()=>{
+  const nm=$('nm').value.trim()||'Noma’lum';
+  const L=picks.map((k,n)=>{const [q,o,c]=Q[order[n]];return (n+1)+'. '+(k===c?'✓ ':'✗ ')+o[k]}).join('\n');
+  const t='Mahmudjonni qanchalik yaxshi bilasiz?\n'+nm+': '+score+' / '+Q.length+'\n\n'+L;
+  window.open('https://t.me/share/url?url='+encodeURIComponent('.')+'&text='+encodeURIComponent(t),'_blank');
+};
+$('again').onclick=()=>show('s-start');
+
+
+</script>
+</body>
+</html>
